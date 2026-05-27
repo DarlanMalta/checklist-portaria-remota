@@ -3,7 +3,7 @@
 import { useChecklist } from "./context/ChecklistContext";
 import IdentificationForm from "./components/IdentificationForm";
 import ChecklistForm from "./components/ChecklistForm";
-//import Summary from "./components/Summary";
+import Summary from "./components/Summary";
 
 function App() {
   const { currentStep } = useChecklist();
