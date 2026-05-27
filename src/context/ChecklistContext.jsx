@@ -17,6 +17,8 @@ function buildInitialState() {
         state[section][group][item] = false;
       }
     }
+
+    state[section].observacoes = "";
   }
 
   return state;
@@ -48,7 +50,15 @@ export function ChecklistProvider({ children }) {
       },
     }));
   }
-
+function handleObservation(section, value) {
+  setAnswers((prev) => ({
+    ...prev,
+    [section]: {
+      ...prev[section],
+      observacoes: value,
+    },
+  }));
+}
   return (
     <ChecklistContext.Provider
       value={{
@@ -58,6 +68,7 @@ export function ChecklistProvider({ children }) {
         setIdentification,
         answers,
         handleCheck,
+        handleObservation
       }}
     >
       {children}
