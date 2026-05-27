@@ -1,5 +1,16 @@
+// src/App.jsx
+
+import { useChecklist } from "./context/ChecklistContext";
+import IdentificationForm from "./components/IdentificationForm";
+//import ChecklistForm from "./components/ChecklistForm";
+//import Summary from "./components/Summary";
+
 function App() {
-  return <div>App</div>
+  const { currentStep } = useChecklist();
+
+  if (currentStep === 1) return <IdentificationForm />;
+  if (currentStep === 2) return <ChecklistForm />;
+  if (currentStep === 3) return <Summary />;
 }
 
-export default App
+export default App;
