@@ -1,0 +1,46 @@
+/* src/styles/global.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #C0392B;
+  --color-primary-dark: #962d22;
+
+  --color-bg: #F5F5F5;
+  --color-surface: #FFFFFF;
+  --color-border: #E0E0E0;
+
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #666666;
+
+  --color-success: #27AE60;
+  --color-disabled: #BDBDBD;
+
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.375rem; font-weight: 600; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 500; }
+p  { font-size: 0.9375rem; line-height: 1.5; }
