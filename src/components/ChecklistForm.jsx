@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useChecklist } from "../context/ChecklistContext";
 import { SECTIONS } from "../config/checklistConfig";
 import SectionPanel from "./SectionPanel";
+import styles from "../styles/ChecklistForm.module.css";
 
 function ChecklistForm() {
   const { setCurrentStep } = useChecklist();
@@ -13,6 +14,8 @@ function ChecklistForm() {
   const currentSection = SECTIONS[currentSectionIndex];
   const isFirst = currentSectionIndex === 0;
   const isLast = currentSectionIndex === SECTIONS.length - 1;
+
+  const progress = ((currentSectionIndex + 1) / SECTIONS.length) * 100;
 
   function handlePrev() {
     setCurrentSectionIndex((prev) => prev - 1);
@@ -27,23 +30,42 @@ function ChecklistForm() {
   }
 
   return (
-    <div>
-      <h2>Checklist</h2>
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <div className={styles.headerTop}>
+          <h2 className={styles.title}>Checklist</h2>
+          <span className={styles.counter}>
+            {currentSectionIndex + 1} de {SECTIONS.length}
+          </span>
+        </div>
 
-      <p>
-        Seção {currentSectionIndex + 1} de {SECTIONS.length}
-      </p>
+        <h3 className={styles.sectionName}>{currentSection}</h3>
 
-      <h3>{currentSection}</h3>
+        <div className={styles.progressBar}>
+          <div
+            className={styles.progressFill}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
 
-      <SectionPanel section={currentSection} />
+      <div className={styles.content}>
+        <SectionPanel section={currentSection} />
+      </div>
 
-      <div>
-        <button onClick={handlePrev} disabled={isFirst}>
+      <div className={styles.footer}>
+        <button
+          className={styles.buttonSecondary}
+          onClick={handlePrev}
+          disabled={isFirst}
+        >
           Anterior
         </button>
 
-        <button onClick={handleNext}>
+        <button
+          className={styles.buttonPrimary}
+          onClick={handleNext}
+        >
           {isLast ? "Finalizar" : "Próximo"}
         </button>
       </div>
