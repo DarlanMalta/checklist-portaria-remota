@@ -2,40 +2,65 @@
 
 import { useChecklist } from "../context/ChecklistContext";
 import { ITEM_GROUPS } from "../config/checklistConfig";
+import styles from "../styles/SectionPanel.module.css";
 
 function SectionPanel({ section }) {
-  const { answers, handleCheck, handleObservation} = useChecklist();
+  const { answers, handleCheck, handleObservation } = useChecklist();
 
   return (
-    <div>
-      {Object.entries(ITEM_GROUPS).map(([group, items]) => (
-        <div key={group}>
-          <h4>{group}</h4>
+    <div className={styles.container}>
+      {Object.entries(ITEM_GROUPS).map(([group, items]) => {
+        const checkedCount = items.filter(
+          (item) => answers[section][group][item]
+        ).length;
 
-          {items.map((item) => (
-            <div key={item}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={answers[section][group][item]}
-                  onChange={(e) =>
-                    handleCheck(section, group, item, e.target.checked)
-                  }
-                />
-                {item}
-              </label>
+        return (
+          <div key={group} className={styles.group}>
+            <div className={styles.groupHeader}>
+              <h4 className={styles.groupTitle}>{group}</h4>
+              <span className={styles.groupCounter}>
+                {checkedCount}/{items.length}
+              </span>
             </div>
-          ))}
-        </div>
-      ))}
 
-      <div>
-        <label>Observações</label>
+            <div className={styles.itemList}>
+              {items.map((item) => {
+                const isChecked = answers[section][group][item];
+
+                return (
+                  <label
+                    key={item}
+                    className={`${styles.item} ${isChecked ? styles.itemChecked : ""}`}
+                  >
+                    <input
+                      type="checkbox"
+                      className={styles.checkbox}
+                      checked={isChecked}
+                      onChange={(e) =>
+                        handleCheck(section, group, item, e.target.checked)
+                      }
+                    />
+                    <span
+                      className={`${styles.itemLabel} ${isChecked ? styles.itemLabelChecked : ""}`}
+                    >
+                      {item}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+
+      <div className={styles.observationsContainer}>
+        <label className={styles.observationsLabel}>Observações</label>
         <textarea
-  value={answers[section].observacoes}
-  onChange={(e) => handleObservation(section, e.target.value)}
-  placeholder="Observações sobre esta seção..."
-/>
+          className={styles.textarea}
+          value={answers[section].observacoes}
+          onChange={(e) => handleObservation(section, e.target.value)}
+          placeholder="Observações sobre esta seção..."
+        />
       </div>
     </div>
   );
