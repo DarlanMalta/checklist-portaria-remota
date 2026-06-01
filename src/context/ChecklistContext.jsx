@@ -58,7 +58,7 @@ function handleObservation(section, value) {
       observacoes: value,
     },
   }));
-}
+} 
   return (
     <ChecklistContext.Provider
       value={{
