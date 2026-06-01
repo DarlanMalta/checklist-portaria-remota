@@ -2,6 +2,7 @@
 
 import { useChecklist } from "../context/ChecklistContext";
 import { SECTIONS, ITEM_GROUPS } from "../config/checklistConfig";
+import styles from "../styles/Summary.module.css";
 
 function Summary() {
   const { identification, answers, setCurrentStep } = useChecklist();
@@ -12,47 +13,89 @@ function Summary() {
   }
 
   return (
-    <div>
-      <h2>Resumo do Checklist</h2>
-
-      <div>
-        <p><strong>Técnico:</strong> {identification.name}</p>
-        <p><strong>Condomínio:</strong> {identification.condo}</p>
-        <p><strong>Data:</strong> {identification.date}</p>
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>Resumo do Checklist</h2>
+        <span className={styles.accent} />
       </div>
 
-      {SECTIONS.map((section) => (
-        <div key={section}>
-          <h3>{section}</h3>
-
-          {Object.entries(ITEM_GROUPS).map(([group, items]) => {
-            const checkedItems = items.filter(
-              (item) => answers[section][group][item] === true
-            );
-
-            if (checkedItems.length === 0) return null;
-
-            return (
-              <div key={group}>
-                <h4>{group}</h4>
-                {checkedItems.map((item) => (
-                  <p key={item}>✔ {item}</p>
-                ))}
-              </div>
-            );
-          })}
-
-          {answers[section].observacoes && (
-            <p>
-              <strong>Observações:</strong> {answers[section].observacoes}
-            </p>
-          )}
+      <div className={styles.content}>
+        <div className={styles.identification}>
+          <div className={styles.identificationRow}>
+            <span className={styles.identificationLabel}>Técnico</span>
+            <span className={styles.identificationValue}>{identification.name}</span>
+          </div>
+          <div className={styles.identificationRow}>
+            <span className={styles.identificationLabel}>Condomínio</span>
+            <span className={styles.identificationValue}>{identification.condo}</span>
+          </div>
+          <div className={styles.identificationRow}>
+            <span className={styles.identificationLabel}>Data</span>
+            <span className={styles.identificationValue}>{identification.date}</span>
+          </div>
         </div>
-      ))}
 
-      <div>
-        <button onClick={() => setCurrentStep(2)}>Voltar</button>
-        <button onClick={handleSend}>Enviar Relatório</button>
+        {SECTIONS.map((section) => {
+          const hasAnyChecked = Object.entries(ITEM_GROUPS).some(([group, items]) =>
+            items.some((item) => answers[section][group][item])
+          );
+
+          return (
+            <div key={section} className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <h3 className={styles.sectionTitle}>{section}</h3>
+              </div>
+
+              {!hasAnyChecked && (
+                <p className={styles.emptySection}>Nenhum item verificado</p>
+              )}
+
+              {Object.entries(ITEM_GROUPS).map(([group, items]) => {
+                const checkedItems = items.filter(
+                  (item) => answers[section][group][item]
+                );
+
+                if (checkedItems.length === 0) return null;
+
+                return (
+                  <div key={group} className={styles.group}>
+                    <p className={styles.groupTitle}>{group}</p>
+                    {checkedItems.map((item) => (
+                      <div key={item} className={styles.item}>
+                        <span className={styles.itemIcon}>✔</span>
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
+
+              {answers[section].observacoes && (
+                <div className={styles.observations}>
+                  <p className={styles.observationsLabel}>Observações</p>
+                  <p className={styles.observationsText}>
+                    {answers[section].observacoes}
+                  </p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className={styles.footer}>
+        <button
+          className={styles.buttonSecondary}
+          onClick={() => setCurrentStep(2)}
+        >
+          Voltar
+        </button>
+        <button
+          className={styles.buttonPrimary}
+          onClick={handleSend}
+        >
+          Enviar Relatório
+        </button>
       </div>
     </div>
   );
