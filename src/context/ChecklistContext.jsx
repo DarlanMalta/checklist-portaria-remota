@@ -3,7 +3,7 @@
 import { createContext, useContext, useState } from "react";
 import { SECTIONS, ITEM_GROUPS } from "../config/checklistConfig";
 
-// Gera o estado inicial de respostas vazio a partir da config
+// GERA O ESTADO INICIAL DE RESPOSTAS VAZIO A PARTIR DA CONFIG
 function buildInitialState() {
   const state = {};
 
@@ -24,11 +24,12 @@ function buildInitialState() {
   return state;
 }
 
-// Cria o contexto
+// CRIA O CONTEXT
 const ChecklistContext = createContext();
 
-// Provider — envolve a aplicação e disponibiliza o estado
+// PROVIDER 
 export function ChecklistProvider({ children }) {
+  //STATES QUE CONTROLAM AS TELAS E AS RESPOSTAS
   const [currentStep, setCurrentStep] = useState(1);
   const [identification, setIdentification] = useState({
     name: "",
@@ -37,7 +38,7 @@ export function ChecklistProvider({ children }) {
   });
   const [answers, setAnswers] = useState(buildInitialState());
 
-  // Atualiza um item específico no estado de respostas
+  // FUNÇÕES QUE ATUALIZAM UM ITEM DO ESTADO DE RESPOSTAS
   function handleCheck(section, group, item, value) {
     setAnswers((prev) => ({
       ...prev,
@@ -76,7 +77,7 @@ function handleObservation(section, value) {
   );
 }
 
-// Hook customizado para consumir o contexto
+// HOOK PARA CONSUMIR O CONTEXTO
 export function useChecklist() {
   return useContext(ChecklistContext);
 }

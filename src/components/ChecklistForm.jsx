@@ -1,26 +1,26 @@
 // src/components/ChecklistForm.jsx
-
+//IMPORTS NECESSÁRIOS
 import { useState } from "react";
 import { useChecklist } from "../context/ChecklistContext";
 import { SECTIONS } from "../config/checklistConfig";
-import SectionPanel from "./SectionPanel";
 import styles from "../styles/ChecklistForm.module.css";
+import SectionPanel from "./SectionPanel";
 
 function ChecklistForm() {
+  //MANIPULAÇÃO DA TELA QUE SERÁ EXIBIDA NO MOMENTO
   const { setCurrentStep } = useChecklist();
-
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
-
+  // VARIÁVEIS RESPONSÁVEIS PELA MANIPULAÇÃO
   const currentSection = SECTIONS[currentSectionIndex];
   const isFirst = currentSectionIndex === 0;
   const isLast = currentSectionIndex === SECTIONS.length - 1;
 
   const progress = ((currentSectionIndex + 1) / SECTIONS.length) * 100;
-
+//FUNCTION QUE VOLTA UMA TELA
   function handlePrev() {
     setCurrentSectionIndex((prev) => prev - 1);
   }
-
+//FUNCTION QUE AVANÇA UMA TELA
   function handleNext() {
     if (isLast) {
       setCurrentStep(3);
@@ -31,6 +31,7 @@ function ChecklistForm() {
 
   return (
     <div className={styles.container}>
+      {/* DIV DO HEADER, SESSÃO E BARRA DE PROGRESSO */}
       <div className={styles.header}>
         <div className={styles.headerTop}>
           <h2 className={styles.title}>Checklist</h2>
@@ -48,11 +49,11 @@ function ChecklistForm() {
           />
         </div>
       </div>
-
+      {/* // TELA RESPONSAVEL POR REDENRIZAR O CONTEÚDO PRINCIPAL DAS SECTIONS E ITEM_GROUPS */}
       <div className={styles.content}>
         <SectionPanel section={currentSection} />
       </div>
-
+      {/* BOTÕES DE PREV E PROX */}
       <div className={styles.footer}>
         <button
           className={styles.buttonSecondary}
@@ -61,7 +62,6 @@ function ChecklistForm() {
         >
           Anterior
         </button>
-
         <button
           className={styles.buttonPrimary}
           onClick={handleNext}

@@ -1,12 +1,14 @@
 // src/components/IdentificationForm.jsx
-
+//IMPORTS NECESSÁRIOS
 import { useState } from "react";
 import { useChecklist } from "../context/ChecklistContext";
 import styles from "../styles/IdentificationForm.module.css";
 
 function IdentificationForm() {
-  const { setIdentification, setCurrentStep } = useChecklist();
 
+// STATES E FUNÇÕES IMPORTADAS DO CONTEXT QUE IDENTIFICAM USUÁRIO 
+
+  const { setIdentification, setCurrentStep } = useChecklist();
   const [name, setName] = useState("");
   const [condo, setCondo] = useState("");
 
@@ -19,6 +21,7 @@ function IdentificationForm() {
   const isFormValid = name.trim() !== "" && condo.trim() !== "";
 
   return (
+    // TELA DE FORMULÁRIO PADRÃO
     <div className={styles.container}>
       <div className={styles.header}>
         <h1 className={styles.title}>Checklist Técnico</h1>
@@ -48,7 +51,7 @@ function IdentificationForm() {
             placeholder="Digite o nome do condomínio"
           />
         </div>
-
+{/* ATRIBUI INFORMAÇÕES DE LOGIN E AVANÇA DE TELA */}
         <button
           className={styles.button}
           onClick={handleAdvance}

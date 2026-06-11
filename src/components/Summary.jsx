@@ -1,12 +1,13 @@
 // src/components/Summary.jsx
-
+//IMPORTS NECESSÁRIOS
 import { useChecklist } from "../context/ChecklistContext";
 import { SECTIONS, ITEM_GROUPS } from "../config/checklistConfig";
 import styles from "../styles/Summary.module.css";
 
 function Summary() {
+  //IMPORTS DO CONTEXT
   const { identification, answers, setCurrentStep } = useChecklist();
-
+  //LOG DE RETORNO 
   function handleSend() {
     console.log("Identificação:", identification);
     console.log("Respostas:", answers);
@@ -20,6 +21,8 @@ function Summary() {
       </div>
 
       <div className={styles.content}>
+
+      {/* SETTA OS ESTADOS DO STATE "IDENTIFICATION" DO CONTEXT E OS EXIBE */}
         <div className={styles.identification}>
           <div className={styles.identificationRow}>
             <span className={styles.identificationLabel}>Técnico</span>
@@ -36,10 +39,11 @@ function Summary() {
         </div>
 
         {SECTIONS.map((section) => {
+          // VARIAVEL QUE RETORNA UM VALOR BOOLEANO, VERIFICANDO QUAIS CAMPOS FORAM MARCADOS
           const hasAnyChecked = Object.entries(ITEM_GROUPS).some(([group, items]) =>
             items.some((item) => answers[section][group][item])
           );
-
+// RETURN DO MAP 
           return (
             <div key={section} className={styles.section}>
               <div className={styles.sectionHeader}>
