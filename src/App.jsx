@@ -7,7 +7,7 @@ import Summary from "./components/Summary";
 
 function App() {
   const { currentStep } = useChecklist();
-
+ //CONTROLA A TELA QUE SERÁ EXIBIDA
   if (currentStep === 1) return <IdentificationForm />;
   if (currentStep === 2) return <ChecklistForm />;
   if (currentStep === 3) return <Summary />;

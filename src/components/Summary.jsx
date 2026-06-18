@@ -43,7 +43,7 @@ function Summary() {
           const hasAnyChecked = Object.entries(ITEM_GROUPS).some(([group, items]) =>
             items.some((item) => answers[section][group][item])
           );
-// RETURN DO MAP 
+// RETURN DO MAP, RETORNA OS VALORES MARCADOS
           return (
             <div key={section} className={styles.section}>
               <div className={styles.sectionHeader}>
@@ -59,8 +59,9 @@ function Summary() {
                   (item) => answers[section][group][item]
                 );
 
+                // SE O GRUPO NÃO TEM NENHUM ITEM MARCADO RETORNA NULL
                 if (checkedItems.length === 0) return null;
-
+                //SE TEM ITEM MARCADO, RETORNA O ITEM
                 return (
                   <div key={group} className={styles.group}>
                     <p className={styles.groupTitle}>{group}</p>
@@ -73,7 +74,7 @@ function Summary() {
                   </div>
                 );
               })}
-
+{/* OBSERVAÇÕES DE CADA SECTION */}
               {answers[section].observacoes && (
                 <div className={styles.observations}>
                   <p className={styles.observationsLabel}>Observações</p>
@@ -86,7 +87,7 @@ function Summary() {
           );
         })}
       </div>
-
+{/* FOOTER CONTROLA A PÁGINA E ENVIA O RELATÓRIO */}
       <div className={styles.footer}>
         <button
           className={styles.buttonSecondary}
