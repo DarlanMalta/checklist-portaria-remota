@@ -60,6 +60,12 @@ function handleObservation(section, value) {
     },
   }));
 } 
+// Adicionar após o handleObservation
+function resetChecklist() {
+  setIdentification({ name: "", condo: "", date: "" });
+  setAnswers(buildInitialState());
+  setCurrentStep(1);
+}
   return (
     <ChecklistContext.Provider
       value={{
@@ -69,7 +75,8 @@ function handleObservation(section, value) {
         setIdentification,
         answers,
         handleCheck,
-        handleObservation
+        handleObservation,
+        resetChecklist
       }}
     >
       {children}

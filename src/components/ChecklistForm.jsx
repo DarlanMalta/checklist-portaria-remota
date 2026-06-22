@@ -1,6 +1,6 @@
 // src/components/ChecklistForm.jsx
 //IMPORTS NECESSÁRIOS
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useChecklist } from "../context/ChecklistContext";
 import { SECTIONS } from "../config/checklistConfig";
 import styles from "../styles/ChecklistForm.module.css";
@@ -14,6 +14,11 @@ function ChecklistForm() {
   const currentSection = SECTIONS[currentSectionIndex];
   const isFirst = currentSectionIndex === 0;
   const isLast = currentSectionIndex === SECTIONS.length - 1;
+
+// LEVA O SCROLL AO TOPO AO AVANÇAR A SESSÃO 
+useEffect(() => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}, [currentSectionIndex]);
 
   const progress = ((currentSectionIndex + 1) / SECTIONS.length) * 100;
 //FUNCTION QUE VOLTA UMA TELA

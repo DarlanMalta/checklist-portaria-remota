@@ -191,3 +191,9 @@
 .buttonPrimary:hover {
   background-color: var(--color-primary-dark);
 }
+.errorMessage {
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  padding: var(--spacing-md);
+}
